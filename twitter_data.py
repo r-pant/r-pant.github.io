@@ -5,10 +5,10 @@ from tweepy import Stream
 import pandas as pd
 
 #Variables that contains the user credentials to access Twitter API 
-access_token = "REMOVED"
-access_token_secret = "REMOVED"
-consumer_key = "REMOVED"
-consumer_secret = "REMOVED"
+access_token = "youtaccess_token"
+access_token_secret = "token_secret"
+consumer_key = "API_key"
+consumer_secret = "API_secret"
 
 
 #This is a basic listener that just prints received tweets to stdout.
