@@ -4,7 +4,7 @@ A concise portfolio for production AI engineering, agentic systems, platform arc
 
 ## Local development
 
-- Node.js 22.12 or newer
+- Node.js 22.23.4 or newer
 - npm install
 - npm run dev to preview locally
 - npm run build to generate the static site in dist/
