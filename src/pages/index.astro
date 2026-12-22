@@ -6,36 +6,57 @@ const cases = [
     number: '01',
     type: 'Professional work · Developer productivity',
     title: 'From an assigned bug to a reviewed pull request',
-    intro: 'A coding agent helps engineering teams move past bugs that were often overrunning their SLA, while keeping an engineer responsible for every merge.',
+    intro: 'Bug fixes were often overrunning their service target. I built a coding agent that drafts the fix, so engineers can start from a proposed change and still decide what gets merged.',
     result: '30+ bugs a day',
-    resultLabel: 'More than 60% of pull requests merged after engineer review',
-    context: 'The work started with a practical bottleneck: turning a reported bug into a useful code change quickly enough to meet the service target.',
-    response: 'Built and deployed a GitHub Copilot SDK agent that converts assigned bugs into draft pull requests in under an hour. A self-service portal made it available to additional teams.',
-    learning: 'The success measure was not code generation alone. The workflow had to end in a reviewable change, preserve engineer judgement, and fit the way teams already handle bugs.',
-    tags: ['GitHub Copilot SDK', 'Agent workflows', 'Human review', 'Developer experience'],
+    resultLabel: 'More than 60% of its pull requests merged after engineer review',
+    flowLabel: 'How a bug moves through the workflow',
+    flow: [
+      { step: 'Bug assigned', note: 'The usual starting point' },
+      { step: 'Agent works on a fix', note: 'Built on the GitHub Copilot SDK' },
+      { step: 'Draft pull request', note: 'In under an hour' },
+      { step: 'Engineer decides', note: 'Nothing merges without review' },
+    ],
+    built: 'I built and deployed the agent on the GitHub Copilot SDK. A self-service portal opened it to other teams.',
+    decision: 'The agent stops at a draft pull request. Generating code was never the goal by itself: the output had to be a change an engineer could review, in the place where teams already review code.',
+    evidence: 'Volume alone would say little, so the merge rate sits beside it. Not every draft is merged, which makes the review a real decision rather than a formality.',
+    tags: ['GitHub Copilot SDK', 'Agent workflows', 'Human review', 'Self-service portal'],
   },
   {
     number: '02',
     type: 'Professional work · Enterprise knowledge',
     title: 'One question across fragmented knowledge',
-    intro: 'A retrieval system brought documents, knowledge articles, and incident records into one question-driven workflow for internal staff.',
+    intro: 'Staff had to search documents, knowledge articles, and incident records separately before they could complete a request. I designed a retrieval system that replaced those searches with a single question.',
     result: '60 → 20 min',
-    resultLabel: 'Typical time to find information and complete a request, for 500+ staff',
-    context: 'Staff needed to search across several knowledge sources before they could complete a request. The friction lived in the hand-offs between those sources.',
-    response: 'Designed and deployed a RAG-based knowledge retrieval system that let staff start with a single query. Recurring evaluations against golden datasets tracked answer accuracy over time.',
-    learning: 'For an enterprise assistant, retrieval quality and a repeatable evaluation loop are part of the product. A fluent answer is not enough if it cannot be trusted or measured.',
-    tags: ['RAG', 'Knowledge retrieval', 'Golden datasets', 'Enterprise search'],
+    resultLabel: 'Approximate time to find information and complete a request, for 500+ staff',
+    flowLabel: 'How a question becomes an answer',
+    flow: [
+      { step: 'One question', note: 'Instead of several searches' },
+      { step: 'Search the sources', note: 'Documents, articles, incident records' },
+      { step: 'Answer', note: 'Generated from what was retrieved' },
+      { step: 'Evaluate, repeatedly', note: 'Accuracy tracked on golden datasets' },
+    ],
+    built: 'I designed and deployed the system using retrieval-augmented generation (RAG): it finds the relevant material first, then answers from it.',
+    decision: 'Evaluation was part of the system, not a one-time check. Recurring runs against golden datasets, which are questions with known good answers, tracked accuracy over time. A fluent answer is not enough if nobody can tell whether it is right.',
+    evidence: 'The time covers the whole request, not only the search. A faster search matters most when the work that depends on it also finishes sooner.',
+    tags: ['RAG', 'Knowledge retrieval', 'Golden datasets', 'LLM evaluation'],
   },
   {
     number: '03',
     type: 'Professional work · AI engineering platform',
     title: 'Reusable agents for work across repositories',
-    intro: 'A LangGraph platform connected developer workflows with shared engineering knowledge and APIs.',
+    intro: 'Engineering knowledge and workflows were spread across repositories. I architected a platform of reusable developer agents, so teams could share capabilities instead of starting from scratch.',
     result: '70+ engineers',
-    resultLabel: 'Across seven repositories · 250+ knowledge assets · 110+ APIs',
-    context: 'Engineering knowledge and workflows were spread across repositories. Teams needed reusable capabilities that could work with that context rather than starting from scratch.',
-    response: 'Architected a platform of reusable developer agents, using RAG over engineering assets and APIs. The platform was adopted by more than 70 engineers across seven repositories.',
-    learning: 'Reuse matters when it preserves a clear boundary: what the agent knows, which tools it can call, and where a human remains accountable for the outcome.',
+    resultLabel: 'Using the platform across seven repositories',
+    flowLabel: 'How the platform supports a developer task',
+    flow: [
+      { step: 'Developer task', note: 'In any of seven repositories' },
+      { step: 'Reusable agent', note: 'Orchestrated with LangGraph' },
+      { step: 'Shared context', note: '250+ knowledge assets, 110+ APIs' },
+      { step: 'Engineer accountable', note: 'A person owns the outcome' },
+    ],
+    built: 'I architected the platform on LangGraph. Its agents use RAG over a shared base of engineering knowledge and APIs, so they work with the context teams already have.',
+    decision: 'Share the context as well as the agents. Reuse also needs a clear boundary: what an agent knows, which tools it can call, and where a person remains accountable.',
+    evidence: 'For a platform, adoption is the test. Use by more than 70 engineers in seven repositories shows the agents were useful beyond a single codebase.',
     tags: ['LangGraph', 'Multi-agent orchestration', 'RAG', 'Platform adoption'],
   },
 ];
@@ -118,12 +139,15 @@ const milestones = [
                 <div class="case-intro"><h3>{item.title}</h3><p>{item.intro}</p></div>
                 <div class="case-result"><strong>{item.result}</strong><span>{item.resultLabel}</span></div>
               </div>
+              <ol class="case-flow" aria-label={item.flowLabel}>
+                {item.flow.map((stage) => <li><strong>{stage.step}</strong><span>{stage.note}</span></li>)}
+              </ol>
               <details class="case-details">
-                <summary>Read the engineering story <span aria-hidden="true">＋</span></summary>
+                <summary>Read the engineering decisions <span aria-hidden="true">＋</span></summary>
                 <div class="case-detail-grid">
-                  <div><span class="detail-label">The situation</span><p>{item.context}</p></div>
-                  <div><span class="detail-label">The response</span><p>{item.response}</p></div>
-                  <div><span class="detail-label">What mattered</span><p>{item.learning}</p></div>
+                  <div><span class="detail-label">What I built</span><p>{item.built}</p></div>
+                  <div><span class="detail-label">The choice that mattered</span><p>{item.decision}</p></div>
+                  <div><span class="detail-label">What the result shows</span><p>{item.evidence}</p></div>
                 </div>
               </details>
               <div class="tag-row">{item.tags.map((tag) => <span>{tag}</span>)}</div>
@@ -134,7 +158,7 @@ const milestones = [
           <span class="note-mark">↗</span>
           <div><span class="detail-label">INDEPENDENT EXPLORATION · IN PROGRESS</span><h3>Sales intelligence, beyond the discount</h3><p>A product question I’m exploring: how can price history help distinguish a meaningful deal from a temporary markdown? The concept is not presented as a completed product.</p></div>
         </aside>
-        <p class="confidentiality-note">Professional case studies are anonymized. This overview omits client names, internal diagrams, and confidential implementation details.</p>
+        <p class="confidentiality-note">Professional case studies are anonymized and their flows are simplified. This overview omits client names, internal diagrams, and confidential implementation details.</p>
       </section>
 
       <section class="journey section-shell" id="journey" data-expression="thoughtful" data-note="The through-line is turning data and models into useful systems.">
