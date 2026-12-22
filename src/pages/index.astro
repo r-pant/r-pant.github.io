@@ -39,6 +39,7 @@ const cases = [
     decision: 'Evaluation was part of the system, not a one-time check. Recurring runs against golden datasets, which are questions with known good answers, tracked accuracy over time. A fluent answer is not enough if nobody can tell whether it is right.',
     evidence: 'The time covers the whole request, not only the search. A faster search matters most when the work that depends on it also finishes sooner.',
     tags: ['RAG', 'Knowledge retrieval', 'Golden datasets', 'LLM evaluation'],
+    project: { name: 'Knowledge search with an evaluation gate', url: 'https://github.com/r-pant/knowledge-search-evals' },
   },
   {
     number: '03',
@@ -151,6 +152,9 @@ const milestones = [
                 </div>
               </details>
               <div class="tag-row">{item.tags.map((tag) => <span>{tag}</span>)}</div>
+              {item.project && (
+                <p class="case-project"><span>See the approach in code:</span> <a href={item.project.url} target="_blank" rel="noreferrer">{item.project.name} <span aria-hidden="true">↗</span></a><small>An independent project, built from scratch on public or synthetic data. It is not the system described here.</small></p>
+              )}
             </article>
           ))}
         </div>
